@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romnick Reyes - AI Visual Innovator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .ai-gradient {
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .holographic {
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607, #ff006e);
+            background-size: 300% 300%;
+            animation: holographicShift 6s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes holographicShift {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 100% 0%; }
+            66% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.5), 0 0 40px rgba(131, 56, 236, 0.3), 0 0 60px rgba(58, 134, 255, 0.2);
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neonPulse {
+            from { box-shadow: 0 0 20px rgba(255, 0, 110, 0.5), 0 0 40px rgba(131, 56, 236, 0.3), 0 0 60px rgba(58, 134, 255, 0.2); }
+            to { box-shadow: 0 0 30px rgba(255, 0, 110, 0.8), 0 0 60px rgba(131, 56, 236, 0.6), 0 0 90px rgba(58, 134, 255, 0.4); }
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ai-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(131, 56, 236, 0.1) 50%, rgba(58, 134, 255, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b);
+            background-size: 300% 300%;
+            animation: borderShift 4s ease infinite;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        @keyframes borderShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .ai-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(255, 0, 110, 0.2);
+        }
+        
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.8) 0%, rgba(131, 56, 236, 0.6) 50%, transparent 70%);
+            animation: floatOrb 8s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        
+        @keyframes floatOrb {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            25% { transform: translateY(-20px) translateX(10px) scale(1.1); }
+            50% { transform: translateY(-10px) translateX(-15px) scale(0.9); }
+            75% { transform: translateY(-30px) translateX(5px) scale(1.05); }
+        }
+        
+        .ai-bg-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(131, 56, 236, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(58, 134, 255, 0.1) 0%, transparent 50%);
+            animation: patternShift 12s ease infinite;
+        }
+        
+        @keyframes patternShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .reveal-ai {
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal-ai.active {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        
+        .ai-button {
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff);
+            background-size: 200% 200%;
+            animation: buttonGradient 3s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .ai-button:hover::before {
+            left: 100%;
+        }
+        
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .skill-progress {
+            background: linear-gradient(90deg, #ff006e 0%, #8338ec 25%, #3a86ff 50%, #06ffa5 75%, #ffbe0b 100%);
+            background-size: 200% 100%;
+            animation: skillFlow 3s ease infinite;
+            transform-origin: left;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes skillFlow {
+            0% { background-position: 200% 0%; transform: scaleX(0); }
+            50% { background-position: 0% 0%; }
+            100% { background-position: -200% 0%; transform: scaleX(1); }
+        }
+        
+        .ai-photo-frame {
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607);
+            background-size: 400% 400%;
+            animation: frameGlow 6s ease infinite;
+            padding: 4px;
+            border-radius: 20px;
+        }
+        
+        @keyframes frameGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .metric-glow {
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+            animation: metricPulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes metricPulse {
+            from { text-shadow: 0 0 20px rgba(255, 0, 110, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 0, 110, 0.8), 0 0 40px rgba(131, 56, 236, 0.4); }
+        }
+    </style>
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Floating Orbs Background -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="floating-orb w-32 h-32 top-20 left-10" style="animation-delay: 0s;"></div>
+        <div class="floating-orb w-24 h-24 top-40 right-20" style="animation-delay: 2s;"></div>
+        <div class="floating-orb w-40 h-40 bottom-32 left-1/4" style="animation-delay: 4s;"></div>
+        <div class="floating-orb w-28 h-28 bottom-20 right-10" style="animation-delay: 6s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold holographic">
+                    Romnick Reyes
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-white hover:text-pink-400 transition-colors font-medium">Home</a>
+                    <a href="#portfolio" class="text-white hover:text-purple-400 transition-colors font-medium">Portfolio</a>
+                    <a href="#services" class="text-white hover:text-blue-400 transition-colors font-medium">Services</a>
+                    <a href="#about" class="text-white hover:text-green-400 transition-colors font-medium">About</a>
+                    <a href="#contact" class="text-white hover:text-yellow-400 transition-colors font-medium">Contact</a>
+                </div>
+                <button onclick="scrollToSection('contact')" class="ai-button text-white px-6 py-2 rounded-full font-semibold relative">
+                    Hire Me
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-full ai-gradient flex items-center justify-center text-white relative ai-bg-pattern">
+        <div class="max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="space-y-8">
+                <div class="reveal-ai">
+                    <h1 class="text-7xl lg:text-8xl font-bold leading-tight">
+                        AI Visual
+                        <span class="block holographic">
+                            Innovator
+                        </span>
+                    </h1>
+                </div>
+                <div class="reveal-ai stagger-1">
+                    <p class="text-xl lg:text-2xl text-gray-200 leading-relaxed">
+                        Pioneering the future of visual content through revolutionary AI technology. 
+                        Creating mind-bending videos and photos that push the boundaries of imagination.
+                    </p>
+                </div>
+                <div class="reveal-ai stagger-2 flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToSection('portfolio')" class="ai-button text-white px-8 py-4 rounded-full font-bold text-lg relative">
+                        Explore AI Creations
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="glass-morphism text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-black transition-all neon-glow">
+                        Start Project
+                    </button>
+                </div>
+                <div class="reveal-ai stagger-3 grid grid-cols-3 gap-8 pt-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold holographic metric-glow">1000+</div>
+                        <p class="text-gray-300">AI Creations</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold holographic metric-glow">100M+</div>
+                        <p class="text-gray-300">Views Generated</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold holographic metric-glow">99%</div>
+                        <p class="text-gray-300">Mind Blown</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal-ai stagger-2 relative">
+                <div class="ai-photo-frame">
+                    <div class="glass-morphism p-8 rounded-2xl">
+                        <div class="space-y-6">
+                            <div class="h-64 ai-gradient rounded-2xl flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-blue-500/20"></div>
+                                <svg class="w-24 h-24 text-white relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="h-4 ai-gradient rounded-full opacity-60"></div>
+                                <div class="h-4 ai-gradient rounded-full w-3/4 opacity-40"></div>
+                                <div class="h-4 ai-gradient rounded-full w-1/2 opacity-20"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-gradient-to-br from-purple-900 via-blue-900 to-pink-900 relative">
+        <div class="absolute inset-0 ai-bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-ai">
+                <h2 class="text-6xl font-bold mb-6 holographic">AI Masterpieces</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Witness the impossible made possible through cutting-edge AI technology and boundless creativity.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Portfolio Item 1 -->
+                <div class="ai-card rounded-3xl overflow-hidden reveal-ai stagger-1">
+                    <div class="relative group">
+                        <div class="h-64 ai-gradient flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-pink-600/30 via-purple-600/30 to-blue-600/30"></div>
+                            <svg class="w-16 h-16 text-white relative z-10 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                <div class="text-white">
+                                    <h3 class="text-xl font-bold mb-2">Neural Cinema</h3>
+                                    <p class="text-sm">AI-generated sci-fi epic</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 holographic">Neural Cinema Experience</h3>
+                        <p class="text-gray-300 mb-4">Revolutionary 4K AI-generated film that redefined visual storytelling, achieving 50M+ views in 48 hours.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full text-sm font-medium border border-pink-500/30">Runway ML</span>
+                            <span class="bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-sm font-medium border border-purple-500/30">Neural Networks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 2 -->
+                <div class="ai-card rounded-3xl overflow-hidden reveal-ai stagger-2">
+                    <div class="relative group">
+                        <div class="h-64 ai-gradient flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-green-600/30 via-teal-600/30 to-cyan-600/30"></div>
+                            <svg class="w-16 h-16 text-white relative z-10 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                <div class="text-white">
+                                    <h3 class="text-xl font-bold mb-2">Quantum Fashion</h3>
+                                    <p class="text-sm">Impossible fashion photography</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 holographic">Quantum Fashion Series</h3>
+                        <p class="text-gray-300 mb-4">Surreal fashion photography that defies physics, featured in Vogue's AI special edition.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-sm font-medium border border-green-500/30">Midjourney</span>
+                            <span class="bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full text-sm font-medium border border-cyan-500/30">DALL-E 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Item 3 -->
+                <div class="ai-card rounded-3xl overflow-hidden reveal-ai stagger-3">
+                    <div class="relative group">
+                        <div class="h-64 ai-gradient flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-orange-600/30 via-red-600/30 to-pink-600/30"></div>
+                            <svg class="w-16 h-16 text-white relative z-10 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                <div class="text-white">
+                                    <h3 class="text-xl font-bold mb-2">Viral Dreams</h3>
+                                    <p class="text-sm">Dreamlike social content</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 holographic">Viral Dream Campaign</h3>
+                        <p class="text-gray-300 mb-4">Psychedelic social media series that broke the internet with 200M+ impressions worldwide.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-sm font-medium border border-orange-500/30">Stable Diffusion</span>
+                            <span class="bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-sm font-medium border border-red-500/30">Custom Models</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 relative">
+        <div class="absolute inset-0 ai-bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-ai">
+                <h2 class="text-6xl font-bold mb-6 holographic">AI Services</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Revolutionary AI-powered visual solutions that transform imagination into reality.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="ai-card p-8 rounded-3xl text-center reveal-ai stagger-1 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🎬</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 holographic">AI Video Magic</h3>
+                    <p class="text-gray-300 mb-6">Mind-bending videos that defy reality using next-gen AI models.</p>
+                    <div class="text-3xl font-bold holographic">$10K+</div>
+                </div>
+
+                <div class="ai-card p-8 rounded-3xl text-center reveal-ai stagger-2 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">📸</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 holographic">Quantum Photography</h3>
+                    <p class="text-gray-300 mb-6">Impossible photos that break the laws of physics and perception.</p>
+                    <div class="text-3xl font-bold holographic">$5K+</div>
+                </div>
+
+                <div class="ai-card p-8 rounded-3xl text-center reveal-ai stagger-3 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">✨</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 holographic">Reality Enhancement</h3>
+                    <p class="text-gray-300 mb-6">Transform ordinary content into extraordinary visual experiences.</p>
+                    <div class="text-3xl font-bold holographic">$3K+</div>
+                </div>
+
+                <div class="ai-card p-8 rounded-3xl text-center reveal-ai stagger-4 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🧠</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 holographic">Neural Consulting</h3>
+                    <p class="text-gray-300 mb-6">Strategic AI implementation for revolutionary brand transformation.</p>
+                    <div class="text-3xl font-bold holographic">$15K+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-24 bg-gradient-to-br from-cyan-900 via-blue-900 to-indigo-900 relative">
+        <div class="absolute inset-0 ai-bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 reveal-ai">
+                <h2 class="text-6xl font-bold mb-6 holographic">Neural Arsenal</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Mastery of cutting-edge AI technologies that push the boundaries of visual creation.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="reveal-ai stagger-1">
+                    <h3 class="text-3xl font-bold mb-8 holographic">AI Video Genesis</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-pink-300">Runway ML Pro</span>
+                                <span class="text-gray-400">Neural Master</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.1s; width: 98%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-purple-300">Pika Labs</span>
+                                <span class="text-gray-400">Advanced AI</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.2s; width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-blue-300">Custom Models</span>
+                                <span class="text-gray-400">Quantum Level</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.3s; width: 92%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-ai stagger-2">
+                    <h3 class="text-3xl font-bold mb-8 holographic">Photo Synthesis</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-green-300">Midjourney V6</span>
+                                <span class="text-gray-400">Godlike</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.4s; width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-cyan-300">DALL-E 3</span>
+                                <span class="text-gray-400">Master</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.5s; width: 96%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-yellow-300">Stable Diffusion XL</span>
+                                <span class="text-gray-400">Expert</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.6s; width: 94%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-ai stagger-3">
+                    <h3 class="text-3xl font-bold mb-8 holographic">Reality Forge</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-orange-300">After Effects AI</span>
+                                <span class="text-gray-400">Wizard</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.7s; width: 97%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-red-300">Photoshop Neural</span>
+                                <span class="text-gray-400">Legendary</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.8s; width: 99%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-3">
+                                <span class="font-bold text-pink-300">DaVinci AI</span>
+                                <span class="text-gray-400">Transcendent</span>
+                            </div>
+                            <div class="bg-gray-800 rounded-full h-3 overflow-hidden">
+                                <div class="skill-progress h-full rounded-full" style="--delay: 0.9s; width: 93%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gradient-to-br from-pink-900 via-purple-900 to-indigo-900 relative">
+        <div class="absolute inset-0 ai-bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-ai">
+                    <h2 class="text-6xl font-bold mb-8 holographic">The AI Visionary</h2>
+                    <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                        I'm Romnick Reyes, a digital alchemist who transforms pixels into pure magic. 
+                        With 10+ years pushing creative boundaries and 5 years pioneering AI visual innovation, 
+                        I've redefined what's possible in digital art.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        My work has been featured in major galleries, viral campaigns, and groundbreaking 
+                        projects that blur the line between reality and imagination. I don't just create content—I craft experiences that rewire perception.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center p-6 ai-card rounded-2xl neon-glow">
+                            <div class="text-4xl font-bold holographic metric-glow">10+</div>
+                            <p class="text-gray-300">Years Innovating</p>
+                        </div>
+                        <div class="text-center p-6 ai-card rounded-2xl neon-glow">
+                            <div class="text-4xl font-bold holographic metric-glow">500+</div>
+                            <p class="text-gray-300">Mind-Blown Clients</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-pink-500/20 text-pink-300 px-4 py-2 rounded-full font-medium border border-pink-500/30">AI Pioneer</span>
+                        <span class="bg-purple-500/20 text-purple-300 px-4 py-2 rounded-full font-medium border border-purple-500/30">Visual Alchemist</span>
+                        <span class="bg-blue-500/20 text-blue-300 px-4 py-2 rounded-full font-medium border border-blue-500/30">Reality Hacker</span>
+                    </div>
+                </div>
+                
+                <div class="reveal-ai stagger-1 relative">
+                    <div class="ai-photo-frame">
+                        <div class="glass-morphism p-8 rounded-3xl">
+                            <div class="w-full h-96 ai-gradient rounded-3xl flex items-center justify-center mb-6 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-br from-pink-500/20 via-purple-500/20 to-blue-500/20"></div>
+                                <svg class="w-32 h-32 text-white relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                <div class="floating-orb w-16 h-16 absolute top-4 right-4"></div>
+                                <div class="floating-orb w-12 h-12 absolute bottom-6 left-6" style="animation-delay: 2s;"></div>
+                            </div>
+                            <div class="text-center">
+                                <h3 class="text-3xl font-bold mb-2 holographic">Romnick Reyes</h3>
+                                <p class="text-gray-300">AI Visual Innovator & Reality Architect</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 ai-gradient text-white relative">
+        <div class="absolute inset-0 ai-bg-pattern"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="reveal-ai">
+                <h2 class="text-6xl font-bold mb-8 holographic">Ready to Break Reality?</h2>
+                <p class="text-xl text-gray-200 mb-12 leading-relaxed">
+                    Let's collaborate to create visual experiences that transcend imagination and redefine what's possible. 
+                    Your wildest dreams are just the starting point.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="glass-morphism p-8 rounded-3xl reveal-ai stagger-1 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">📧</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 holographic">Neural Link</h3>
+                    <p class="text-gray-300">zara.chen@aimagic.com</p>
+                </div>
+                
+                <div class="glass-morphism p-8 rounded-3xl reveal-ai stagger-2 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">💼</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 holographic">Professional Network</h3>
+                    <p class="text-gray-300">linkedin.com/in/zarachen-ai</p>
+                </div>
+                
+                <div class="glass-morphism p-8 rounded-3xl reveal-ai stagger-3 neon-glow">
+                    <div class="w-20 h-20 ai-gradient rounded-3xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🎨</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 holographic">Visual Universe</h3>
+                    <p class="text-gray-300">behance.net/zarachen-ai</p>
+                </div>
+            </div>
+            
+            <div class="reveal-ai stagger-4">
+                <button onclick="openEmailClient()" class="ai-button text-white px-16 py-6 rounded-full font-bold text-2xl mb-8 neon-glow relative">
+                    Launch Your Vision
+                </button>
+                <p class="text-gray-400">Instant response • Mind-bending results guaranteed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-3xl font-bold holographic mb-4 md:mb-0">
+                    Romnick Reyes
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">Terms</a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">AI Ethics</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Romnick Reyes. All realities reserved. Crafted with AI magic and infinite imagination.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        function openEmailClient() {
+            window.open('mailto:zara.chen@aimagic.com?subject=Ready to Break Reality - Project Inquiry&body=Hi Zara,%0D%0A%0D%0AI\'m ready to create something extraordinary! Here\'s what I have in mind:%0D%0A%0D%0AProject Vision: %0D%0ABudget Range: %0D%0ATimeline: %0D%0AMind-blowing Factor: Maximum%0D%0A%0D%0ALet\'s make the impossible possible!', '_blank');
+        }
+        
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.reveal-ai');
+            revealElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Animate skill bars when they come into view
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const skillObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, observerOptions);
+            
+            skillBars.forEach(bar => {
+                bar.style.animationPlayState = 'paused';
+                skillObserver.observe(bar);
+            });
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Dynamic color changing for interactive elements
+        setInterval(() => {
+            const interactiveElements = document.querySelectorAll('.neon-glow');
+            interactiveElements.forEach(el => {
+                const hue = Math.random() * 360;
+                el.style.filter = `hue-rotate(${hue}deg)`;
+            });
+        }, 3000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992dcf6ad6b3dd49',t:'MTc2MTE4NjYwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
